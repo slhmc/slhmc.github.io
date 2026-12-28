@@ -120,6 +120,7 @@ export const copy = {
     source: "Исходный код",
     releaseNote: "Windows - Linux · macOS Intel / Apple Silicon (Beta)",
     footer: "От игрока, для игроков.",
+    privacy: "Политика конфиденциальности",
     independent:
       "Не является официальным продуктом Minecraft. Не связано с Mojang или Microsoft.",
     language: "Switch to English",
@@ -246,6 +247,7 @@ export const copy = {
     source: "Source code",
     releaseNote: "Windows - Linux · macOS Intel / Apple Silicon (Beta)",
     footer: "From a player, for players.",
+    privacy: "Privacy policy",
     independent:
       "Not an official Minecraft product. Not affiliated with Mojang or Microsoft.",
     language: "Переключить на русский",

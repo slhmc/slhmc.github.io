@@ -1792,3 +1792,12 @@ body.launcher-demo-expanded { overflow: hidden; }
 .comparison-rust { color: inherit; text-decoration: none; transition: color .2s; }
 .comparison-rust:hover, .comparison-rust:focus-visible { color: var(--fire); text-decoration: underline; }
 .comparison-rust:active { color: #f5efe9; text-decoration: underline; }
+
+.site-footer .privacy-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--fire);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer .privacy-link:is(:hover, :focus-visible) { color: #fff; }

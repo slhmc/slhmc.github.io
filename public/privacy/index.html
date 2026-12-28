@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Privacy policy · Smile LauncHer</title>
+  <link rel="icon" href="/assets/Smile_LauncHer_logo.png">
+  <link rel="alternate" hreflang="en" href="/privacy/">
+  <link rel="alternate" hreflang="ru" href="/privacy/ru/">
+  <link rel="stylesheet" href="/privacy/policy.css">
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="/"><img src="/assets/Smile_LauncHer_logo.png" width="40" height="40" alt="">Smile LauncHer</a>
+    <a class="language" lang="ru" href="/privacy/ru/">Русский</a>
+  </header>
+  <main>
+    <article>
+      <time datetime="2026-12-28">Last updated 28 December 2026</time>
+      <h1>Privacy policy</h1>
+      <p class="intro">This policy covers the Smile LauncHer (SLH) desktop app and slhmc.github.io. SLH does not send usage analytics or play statistics to the developer. It contacts external services for sign-in, downloads and updates.</p>
+      <nav aria-label="Contents">
+        <a href="#device">On your device</a>
+        <a href="#accounts">Signing in</a>
+        <a href="#network">Network requests</a>
+        <a href="#reports">Logs and support</a>
+        <a href="#website">The SLH website</a>
+        <a href="#controls">Your choices and retention</a>
+        <a href="#providers">Service privacy notices</a>
+        <a href="#contact">Questions and changes</a>
+      </nav>
+      <section id="device">
+        <h2>On your device</h2>
+        <p>SLH keeps your settings, account names and IDs, skins, game versions, instance files, worlds, server addresses and play history on your computer. Local statistics show how long you play. If you enable file synchronization, SLH copies selected files between local instances and can make local backups.</p>
+        <p>An offline profile uses a nickname and a locally generated ID. It needs no password. Downloads, update checks and multiplayer connections can still use the network.</p>
+      </section>
+      <section id="accounts">
+        <h2>Signing in</h2>
+        <p><strong>Microsoft and Xbox.</strong> When you choose Microsoft sign-in, you enter your password on Microsoft’s site. SLH receives authorization tokens and requests your Xbox and Minecraft profile and game access status. Changing an online skin sends that skin to the selected provider.</p>
+        <p><strong>Bedrock on Windows.</strong> When you link an account or prepare the game, Windows and the Bedrock component may send account and device information to Microsoft to register the device and verify your license. SLH stores your Xbox ID (XUID), gamertag, market and license status locally.</p>
+        <p><strong>Ely.by.</strong> SLH sends your username, password and any requested one-time code to Ely.by to sign you in. It retains session tokens instead of your password. Saved sign-in tokens use Windows data protection or the system credential store on macOS and Linux. SLH may refresh sessions with the provider.</p>
+      </section>
+      <section id="network">
+        <h2>Network requests</h2>
+        <p>Services you connect to can receive your IP address, request time, client information and the data needed for the action. Some requests run automatically, for example when checking for updates or loading a catalog.</p>
+        <p><strong>Updates and downloads.</strong> SLH checks GitHub for launcher releases. To show or download versions, it contacts Minecraft services, Java distributors, loader and server projects and their file hosts. Requests may include platform, architecture, version and file identifiers.</p>
+        <p><strong>Mods and packs.</strong> Modrinth and CurseForge receive searches, filters and project or file IDs. To match installed files to versions, SLH can send file hashes to Modrinth. Without a personal CurseForge API key, catalog requests go through the SLH relay hosted by Netlify. Netlify uses the IP address and domain to limit request rates. The relay receives the request and forwards its parameters to CurseForge. With your own key, SLH contacts the CurseForge API directly.</p>
+        <p><strong>Multiplayer.</strong> Checking or joining a server reveals your IP address to it. When you join, the game can also share your player name and ID. A local server you run may record player details, addresses and chat in its logs. Games, mods and servers handle data separately from SLH.</p>
+      </section>
+      <section id="reports">
+        <h2>Logs and support</h2>
+        <p>SLH saves diagnostic reports locally. Reports can include your operating system, launcher version, file paths, profile names and excerpts from game logs. SLH tries to hide credentials, but logs can still contain personal information. Reports are not automatically sent to the developer. Review them before sharing.</p>
+      </section>
+      <section id="website">
+        <h2>The SLH website</h2>
+        <p>GitHub Pages hosts this site and logs visitor IP addresses for security. The homepage saves your language choice in browser storage, uses browser and platform information to suggest a download, and contacts GitHub to list releases. The interactive preview uses demo data. You can clear the site’s data in your browser.</p>
+      </section>
+      <section id="controls">
+        <h2>Your choices and retention</h2>
+        <p>Turn off automatic launcher update checks in general settings. Use an offline profile to skip online sign-in. Remove an account from SLH to remove its local sign-in data. For Bedrock, use <strong>Unlink Xbox</strong> where available. This clears SLH’s local binding and authorization cache across Bedrock profiles. Your Windows account and worlds remain.</p>
+        <p>Local files can remain until you clear or delete them, even after uninstalling SLH. Close the launcher and back up your worlds before removing data folders. Check backups and exported files separately. Removing local data does not delete records held by external services. Their own policies govern retention and requests to access or delete data.</p>
+      </section>
+      <section id="providers">
+        <h2>Service privacy notices</h2>
+        <ul>
+          <li><a href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft / Xbox / Minecraft</a></li>
+          <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></li>
+          <li><a href="https://modrinth.com/legal/privacy">Modrinth</a></li>
+          <li><a href="https://legal.overwolf.com/docs/overwolf/platform/platform-privacy-policy/">Overwolf / CurseForge</a></li>
+          <li><a href="https://www.netlify.com/privacy/">Netlify</a></li>
+        </ul>
+        <p>Account settings · <a href="https://account.ely.by/">Ely.by</a></p>
+      </section>
+      <section id="contact">
+        <h2>Questions and changes</h2>
+        <p>For privacy questions, contact the SLH maintainer through <a href="https://github.com/slhmc/slh/issues">GitHub Issues</a>. Issues are public. To discuss personal data, ask for a private channel first. Never post passwords, tokens or unedited logs. We’ll update the date on this page when the policy changes.</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <a href="/">← Home</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
