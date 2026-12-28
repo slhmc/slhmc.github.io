@@ -121,6 +121,11 @@ export const copy = {
     releaseNote: "Windows - Linux · macOS Intel / Apple Silicon (Beta)",
     footer: "От игрока, для игроков.",
     privacy: "Политика конфиденциальности",
+    signing: {
+      title: "Политика подписи кода",
+      before: "Мы подали заявку в",
+      after: "и ждём ответа. Текущие сборки SLH для Windows пока не подписаны.",
+    },
     independent:
       "Не является официальным продуктом Minecraft. Не связано с Mojang или Microsoft.",
     language: "Switch to English",
@@ -248,6 +253,11 @@ export const copy = {
     releaseNote: "Windows - Linux · macOS Intel / Apple Silicon (Beta)",
     footer: "From a player, for players.",
     privacy: "Privacy policy",
+    signing: {
+      title: "Code signing policy",
+      before: "We’ve applied to the",
+      after: "for code signing and are waiting for a response. Current SLH builds for Windows are unsigned.",
+    },
     independent:
       "Not an official Minecraft product. Not affiliated with Mojang or Microsoft.",
     language: "Переключить на русский",

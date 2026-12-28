@@ -125,6 +125,11 @@ function render() {
         <div class="download-panel reveal"><span class="corner corner-tl"></span><span class="corner corner-tr"></span><span class="corner corner-bl"></span><span class="corner corner-br"></span>
           <div class="download-heading"><h2>${t.downloads.title} <strong>${t.downloads.titleAccent}</strong></h2></div>
           <div id="downloads-mount"></div>
+          <section class="signing-policy" id="code-signing" aria-labelledby="signing-title">
+            <h3 id="signing-title">${icon("shield")}${t.signing.title}</h3>
+            <p>${t.signing.before} <a href="https://signpath.org/">SignPath Foundation</a> ${t.signing.after}</p>
+            <a href="${language === "RU" ? "/privacy/ru/" : "/privacy/"}">${t.privacy}</a>
+          </section>
           <div class="download-community"><a class="source-link" href="https://github.com/slhmc/slh">${icon("github")}${t.source}</a><a class="source-link" href="https://discord.gg/96TSZg9ZeA">${icon("discord")}Discord</a><a class="source-link" href="https://t.me/smile_launcher">${icon("telegram")}Telegram</a></div>
         </div>
       </section>

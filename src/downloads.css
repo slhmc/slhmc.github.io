@@ -80,6 +80,35 @@
   .downloads .package-link,.downloads .is-recommended .package-link { min-height: 44px; font-size: 12px; }
   .download-recommended { font-size: 10px; }
 }
+.signing-policy {
+  width: 100%;
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #53301c;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #c5b7aa;
+  text-wrap: balance;
+}
+.signing-policy h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #f5efe9;
+  font-size: 14px;
+  font-weight: 400;
+}
+.signing-policy .icon { width: 20px; height: 20px; color: var(--fire); }
+.signing-policy p { margin: 8px 0; }
+.signing-policy a { color: var(--fire); text-decoration: underline; text-underline-offset: 3px; }
+.signing-policy a:is(:hover, :focus-visible) { color: #fff; }
+@media (max-width: 760px) {
+  .signing-policy { max-width: 380px; margin-top: 24px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .downloads .button.primary:active,.downloads .button.secondary:active,.downloads .button:hover,.mac-architecture button:active { transform: none; }
 }
