@@ -3,9 +3,9 @@ import "lenis/dist/lenis.css";
 import { lenis, reducedMotion } from "./scroll.ts";
 import { copy, type Language } from "./i18n.ts";
 import { icon } from "./icons.ts";
-import { LauncherDemo } from "./demo.ts";
 import { comparisonTable } from "./comparison.ts";
 import { Downloads } from "./downloads.ts";
+import "./button-motion.ts";
 
 
 function detectLanguage(): Language {
@@ -30,7 +30,6 @@ function detectLanguage(): Language {
 
 let language: Language = detectLanguage();
 const downloads = new Downloads(language);
-const demo = new LauncherDemo(language);
 const app = document.querySelector<HTMLDivElement>("#app")!;
 window.addEventListener("message", (event) => {
   const frame = document.querySelector<HTMLIFrameElement>(".interactive-launcher-frame");
@@ -52,28 +51,58 @@ window.addEventListener("keydown", (event) => {
 const sectionIds = ["about", "preview", "benefits", "download"];
 let revealObserver: IntersectionObserver;
 let navObserver: IntersectionObserver;
-demo.element.addEventListener("retry-language", (event) => {
-  void changeLanguage((event as CustomEvent<Language>).detail);
+
+function changeLanguage(next: Language) {
+  language = next;
+  try {
+    localStorage.setItem("slh-language", language);
+  } catch {
+    /* Keep session language. */
+  }
+  const scroll = window.scrollY;
+  render();
+  window.scrollTo({ top: scroll, behavior: "instant" });
+  document.querySelector<HTMLButtonElement>("#language-switch")!.focus({ preventScroll: true });
+}
+
+function setHeaderMenu(trigger: HTMLButtonElement | null) {
+  const menu = document.querySelector<HTMLButtonElement>("#menu-switch")!;
+  const picker = document.querySelector<HTMLButtonElement>("#language-switch")!;
+  menu.setAttribute("aria-expanded", String(trigger === menu));
+  picker.setAttribute("aria-expanded", String(trigger === picker));
+  document.querySelector("#site-nav")!.classList.toggle("open", trigger === menu);
+  document.querySelector<HTMLElement>("#languages")!.hidden = trigger !== picker;
+  if (trigger === menu) document.querySelector<HTMLAnchorElement>("#site-nav a")!.focus({ preventScroll: true });
+}
+
+function activeTrigger() {
+  return document.querySelector<HTMLButtonElement>('.site-header [aria-expanded="true"]');
+}
+
+document.addEventListener("click", event => {
+  const target = event.target as Element;
+  const trigger = target.closest<HTMLButtonElement>("#menu-switch, #language-switch");
+  const active = activeTrigger();
+  if (trigger || active) setHeaderMenu(active === trigger ? null : trigger);
+  const next = target.closest<HTMLButtonElement>("#languages button")?.dataset.language;
+  if (next === "RU" || next === "EN") {
+    active?.focus({ preventScroll: true });
+    if (next !== language) changeLanguage(next);
+  }
 });
 
-async function changeLanguage(next: Language) {
-  const button = document.querySelector<HTMLButtonElement>("#language-switch")!;
-  button.disabled = true;
-  if (await demo.setLanguage(next)) {
-    language = next;
-    try {
-      localStorage.setItem("slh-language", language);
-    } catch {
-      /* Keep session language. */
-    }
-    const scroll = window.scrollY;
-    render();
-    window.scrollTo({ top: scroll, behavior: "instant" });
-    document
-      .querySelector<HTMLButtonElement>("#language-switch")!
-      .focus({ preventScroll: true });
-  } else button.disabled = false;
-}
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const active = activeTrigger();
+  if (active) {
+    setHeaderMenu(null);
+    active.focus({ preventScroll: true });
+  }
+});
+document.addEventListener("focusin", event => {
+  if (!(event.target as Element).closest(".site-header") && activeTrigger()) setHeaderMenu(null);
+});
+matchMedia("(max-width: 960px)").addEventListener("change", () => setHeaderMenu(null));
 
 function render() {
   const t = copy[language];
@@ -87,8 +116,22 @@ function render() {
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a class="brand" href="#about" aria-label="Smile LauncHer"><img src="/assets/Smile_LauncHer_logo.png" width="44" height="44" alt=""/><span>Smile LauncHer</span></a>
-        <nav class="site-nav" aria-label="${language === "RU" ? "Навигация по странице" : "Page navigation"}">${sectionIds.map((id, i) => `<a href="#${id}" ${i === 0 ? 'class="active" aria-current="location"' : ""}>${t.nav[i]}</a>`).join("")}</nav>
-        <div class="header-actions"><a class="community-link" href="https://t.me/smile_launcher" aria-label="Telegram" title="Telegram">${icon("telegram")}</a><a class="community-link" href="https://discord.gg/96TSZg9ZeA" aria-label="Discord" title="Discord">${icon("discord")}</a><a class="github-link" href="https://github.com/slhmc/slh" aria-label="GitHub" title="GitHub">${icon("github")}</a><a class="community-link author-smile" href="https://grld.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Gareld" title="Gareld"><img src="/assets/gareld-smile.svg" width="24" height="24" alt=""/></a><span class="header-divider"></span><button class="language-switch" aria-label="${t.language}" id="language-switch">${language}<span aria-hidden="true">⌄</span></button></div>
+        <nav id="site-nav" data-lenis-prevent class="site-nav" aria-label="${language === "RU" ? "Навигация по странице" : "Page navigation"}">${sectionIds.map((id, i) => `<a href="#${id}" ${i === 0 ? 'class="active" aria-current="location"' : ""}>${t.nav[i]}</a>`).join("")}</nav>
+        <div class="header-actions">
+          <div class="language-picker">
+            <button id="language-switch" aria-label="${t.language} · ${language}" aria-expanded="false" aria-controls="languages">
+              ${icon("globe")}${language}${icon("chevronDown")}
+            </button>
+            <div id="languages" hidden>
+              ${(["RU", "EN"] as const).map(code => `
+                <button lang="${code.toLowerCase()}" data-language="${code}" aria-pressed="${code === language}">
+                  ${code === "RU" ? "Русский" : "English"}${code === language ? icon("check") : ""}
+                </button>`).join("")}
+            </div>
+          </div>
+          <a class="header-download" href="#download">${icon("down")}${t.nav[3]}</a>
+          <button id="menu-switch" aria-expanded="false" aria-controls="site-nav" aria-label="${language === "RU" ? "Меню" : "Menu"}">${icon("menu")}${icon("close")}</button>
+        </div>
       </div>
     </header>
     <main>
@@ -103,7 +146,11 @@ function render() {
             <div class="hero-reveal-block" id="hero-reveal-block">
               <h1>${t.title}<br/><span>${t.titleAccent}</span></h1>
               <p class="hero-description">${t.intro}</p>
-              <div class="hero-buttons"><a class="button primary" href="#download">${icon("down")}${t.download}</a><a class="button secondary" href="#preview">${t.try}${icon("arrow")}</a></div>
+              <div class="hero-buttons">
+                <a class="button primary" href="#download">${icon("down")}${t.download}</a>
+                <a class="button secondary" href="https://github.com/slhmc/slh">${icon("github")}GitHub${icon("arrow")}</a>
+                <a class="button secondary" href="#preview">${icon("play")}${t.try}</a>
+              </div>
               <ul class="trust-line"><li>${icon("check")}${t.free}</li><li>${icon("check")}${t.noAds}</li><li>${icon("check")}${t.open}</li></ul>
             </div>
           </div>
@@ -144,9 +191,6 @@ function render() {
   previewFrame.loading = "lazy";
   previewFrame.allowFullscreen = true;
   document.querySelector("#demo-mount")!.replaceWith(previewFrame);
-  document.querySelector("#language-switch")!.addEventListener("click", () => {
-    void changeLanguage(language === "RU" ? "EN" : "RU");
-  });
   revealObserver?.disconnect();
   revealObserver = new IntersectionObserver(
     (entries) => {
@@ -303,7 +347,7 @@ function updateNav() {
   )
     active = "download";
   document
-    .querySelectorAll<HTMLAnchorElement>(".site-nav a")
+    .querySelectorAll<HTMLAnchorElement>(".site-nav a, .header-download")
     .forEach((link) => {
       const selected = link.hash === `#${active}`;
       link.classList.toggle("active", selected);
@@ -314,7 +358,6 @@ function updateNav() {
 render();
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
-    demo.destroy();
     downloads.destroy();
   });
 }

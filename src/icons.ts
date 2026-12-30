@@ -1,4 +1,6 @@
 // Original Pixelarticons SVGs, bundled locally. MIT © Gerrit Halfmann.
+import globe from 'pixelarticons/svg/globe.svg?raw';
+import menu from 'pixelarticons/svg/menu.svg?raw';
 import arrow from 'pixelarticons/svg/arrow-right.svg?raw';
 import arrowDown from 'pixelarticons/svg/arrow-down.svg?raw';
 import chevronDown from 'pixelarticons/svg/chevron-down.svg?raw';
@@ -39,7 +41,7 @@ import briefcase from 'pixelarticons/svg/briefcase.svg?raw';
 import unlock from 'pixelarticons/svg/unlock.svg?raw';
 import users from 'pixelarticons/svg/users.svg?raw';
 
-const icons: Record<string, string> = { apple, linux, archive, arrow, arrowDown, chevronDown, "arrow-down": arrowDown, "chevron-down": chevronDown, down, home, cube, search, settings, general, appearance, minecraft, java, accounts, storage, bell, sync, console: consoleIcon, shield, lock, plus, close, check, bolt, github, discord, telegram, windows, fullscreen, previous, next, pause, play, alert, briefcase, unlock, users };
+const icons: Record<string, string> = { globe, menu, apple, linux, archive, arrow, arrowDown, chevronDown, "arrow-down": arrowDown, "chevron-down": chevronDown, down, home, cube, search, settings, general, appearance, minecraft, java, accounts, storage, bell, sync, console: consoleIcon, shield, lock, plus, close, check, bolt, github, discord, telegram, windows, fullscreen, previous, next, pause, play, alert, briefcase, unlock, users };
 export function icon(name: string, className = ''): string {
   return (icons[name] ?? cube).replace('<svg ', `<svg class="icon ${className}" aria-hidden="true" focusable="false" `);
 }

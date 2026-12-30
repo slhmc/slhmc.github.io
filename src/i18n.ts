@@ -128,7 +128,7 @@ export const copy = {
     },
     independent:
       "Не является официальным продуктом Minecraft. Не связано с Mojang или Microsoft.",
-    language: "Switch to English",
+    language: "Язык",
     menu: "Открыть навигацию",
     scrollHint: "Листайте вниз",
   },
@@ -260,7 +260,7 @@ export const copy = {
     },
     independent:
       "Not an official Minecraft product. Not affiliated with Mojang or Microsoft.",
-    language: "Переключить на русский",
+    language: "Language",
     menu: "Open navigation",
     scrollHint: "Scroll down",
   },
